@@ -7,14 +7,16 @@ init(autoreset=True)
 
 class Mastermind:
     def __init__(self, code_length=4, max_digit=6, max_attempts=10):
+        """Initializes the game with difficulty settings."""
         self.board = Board(code_length, max_digit)
         self.player = Player(code_length, max_digit)
         self.max_attempts = max_attempts
         self.attempts = 0
 
     def play(self):
-        print("Welcome to Mastermind!")
-        
+        print("\n🎮 Welcome to Mastermind!")
+        print(f"🔢 Secret code has {self.board.code_length} digits. You have {self.max_attempts} attempts.")
+
         while self.attempts < self.max_attempts:
             self.attempts += 1
             print(f"\nAttempt {self.attempts}/{self.max_attempts}")
@@ -34,4 +36,4 @@ class Mastermind:
             if self.attempts % 3 == 0:  # Provide a hint every 3 attempts
                 give_hint(self.board.secret_code, self.attempts)
         
-        print(f"Game Over! The secret code was: {''.join(self.board.secret_code)}")
+        print(f"❌ Game Over! The secret code was: {''.join(self.board.secret_code)}")
